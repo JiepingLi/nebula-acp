@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: nebula-acp-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/nebula_acp
+    username: root
+    password: ljp4809*
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  session:
+    store-type: redis
+    # session timeout in 30 days
+    timeout: 30d
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: ljp4809*
+      database: 8
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  session:
+    cookie:
+      max-age: 30d
+
+# mybatis-flex configuration
+mybatis-flex:
+  configuration:
+    map-underscore-to-camel-case: true
+
+# springdoc openapi configuration
+springdoc:
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: 'com.andrew.nebulaacp.controller'
+
+# knife4j api documentation configuration
+knife4j:
+  enable: true
+  setting:
+    language: zh-CN
